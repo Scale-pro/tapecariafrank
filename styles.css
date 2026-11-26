@@ -190,6 +190,37 @@ a:hover { color: var(--red-hover); }
 .benefit b { display: block; font-size: 18px; line-height: 1.25; }
 .benefit span { display: block; margin-top: 4px; color: #555; font-size: 15px; line-height: 1.4; }
 
+/* ---------- Quando vale reformar ---------- */
+.when { padding: 72px var(--pad-x); text-align: center; }
+.when-head { max-width: 640px; margin: 0 auto 36px; }
+.when h2 {
+  font-size: clamp(30px, 5.5vw, 46px);
+  line-height: 1.1;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+.when-head p { font-size: 18px; line-height: 1.5; color: #444; margin: 0; }
+.when-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto 36px;
+  text-align: left;
+}
+.when-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--bg-soft);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #eee;
+}
+.when-card b { display: block; font-size: 18px; line-height: 1.25; }
+.when-card span { display: block; margin-top: 4px; color: #555; font-size: 15px; line-height: 1.4; }
+.when .btn { padding: 18px clamp(20px, 6vw, 36px); font-size: 18px; }
+
 /* ---------- Depoimentos ---------- */
 .reviews {
   background: var(--bg-softer);

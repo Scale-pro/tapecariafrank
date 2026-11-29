@@ -160,11 +160,11 @@
 <script>
   // Conversão do Google Ads: dispara em todo clique de WhatsApp/telefone.
   // Cole em CONVERSION_LABEL o rótulo da ação de conversão (parte depois da "/" em "AW-18527208848/rótulo").
-  var CONVERSION_LABEL = '';
+  var CONVERSION_LABEL = 'vvynCO3r-qMdEJCLu4JF';
   document.querySelectorAll('[data-cta]').forEach(function (el) {
     el.addEventListener('click', function () {
       if (CONVERSION_LABEL && typeof gtag === 'function') {
-        gtag('event', 'conversion', { send_to: 'AW-18527208848/' + CONVERSION_LABEL });
+        gtag('event', 'conversion', { send_to: 'AW-18527208848/' + CONVERSION_LABEL, value: 1.0, currency: 'BRL' });
       }
     });
   });

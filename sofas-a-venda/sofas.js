@@ -31,6 +31,7 @@
     button.addEventListener('click', function () {
       color = button.dataset.color;
       text('color-name', color);
+      text('bar-color', color);
       press($('[data-color]'), button);
       links();
     });
@@ -42,7 +43,7 @@
     text('eta-top', 'Você é da região de ' + area + '? Estamos a cerca de');
     text('eta-big', button.dataset.min + ' min');
     text('eta-bottom', 'de você. Venha ver o sofá de perto.');
-    text('pin-text', area + ': estamos a cerca de ' + button.dataset.min + ' min de você');
+    text('pin-text', area + ': a cerca de ' + button.dataset.min + ' min de você');
     links();
   }
   $('[data-area]').forEach(function (button) {
@@ -65,9 +66,15 @@
     });
   });
 
-  // Barra de compra no celular: só aparece depois do topo.
+  // Barra de compra no celular: aparece depois do topo e some quando já há um botão de pedido igual na tela.
   var bar = document.querySelector('.bar');
-  new IntersectionObserver(function (entries) {
-    bar.classList.toggle('show', !entries[0].isIntersecting);
-  }).observe(document.querySelector('.hero .actions'));
+  var visible = new Set();
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.isIntersecting ? 'add' : 'delete'](e.target); });
+    bar.classList.toggle('show', visible.size === 0 && window.scrollY > 300);
+  });
+  $('.hero .actions, .featured-body > .btn, .final .btn').forEach(function (el) { observer.observe(el); });
+  addEventListener('scroll', function () {
+    bar.classList.toggle('show', visible.size === 0 && window.scrollY > 300);
+  }, { passive: true });
 })();

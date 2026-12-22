@@ -1,6 +1,6 @@
 /* Página /sofas-a-venda */
 :root {
-  --red: #e62b0a; --wa: #1fc24a; --wa-text: #052a10;
+  --red: #e62b0a; --wa: #128a3e; --wa-text: #fff;
   --ink: #1d1815; --muted: #6d645e; --cream: #f7f3ee; --line: #e9e2da;
 }
 * { box-sizing: border-box; }

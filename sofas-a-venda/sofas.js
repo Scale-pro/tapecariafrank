@@ -86,7 +86,7 @@
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { visible[e.isIntersecting ? 'add' : 'delete'](e.target); });
     bar.classList.toggle('show', visible.size === 0 && window.scrollY > 300);
-  });
+  }, { rootMargin: '-66px 0px 0px 0px' });
   $('.hero .actions, #tf-01 .featured-body > .btn, .final .btn, .products, .bed').forEach(function (el) { observer.observe(el); });
   addEventListener('scroll', function () {
     bar.classList.toggle('show', visible.size === 0 && window.scrollY > 300);

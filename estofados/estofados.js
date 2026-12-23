@@ -50,7 +50,7 @@
     button.addEventListener('click', function () { chooseArea(button); });
   });
 
-  // Anúncios por região: /sofas-a-venda/?bairro=lapa já abre com o bairro escolhido.
+  // Anúncios por região: /estofados/?bairro=lapa já abre com o bairro escolhido.
   var plain = function (s) {
     return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
   };

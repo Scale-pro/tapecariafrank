@@ -16,7 +16,7 @@
     var from = area ? ' Sou da região: ' + area + '.' : '';
     $('[data-code]').forEach(function (el) {
       var code = el.dataset.code;
-      var msg = 'Olá! Vi o sofá ' + el.dataset.name + ' (código ' + code + ')' +
+      var msg = 'Olá! Vi ' + (el.dataset.what || 'o sofá') + ' ' + el.dataset.name + ' (código ' + code + ')' +
         (code === 'TF-01' ? ' na cor ' + color : '') +
         ' neste link: ' + page + '#' + code.toLowerCase() + ' e quero fazer o pedido.' + from;
       el.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
@@ -66,14 +66,28 @@
     });
   });
 
-  // Barra de compra no celular: aparece depois do topo e some quando já há um botão de pedido igual na tela.
+  // Fotos do produto: bolinhas levam à foto e acompanham o arraste.
+  $('.product-photo').forEach(function (box) {
+    var shots = box.querySelector('.shots');
+    var dots = box.querySelectorAll('.dots button');
+    if (!shots || !dots.length) return;
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () { shots.scrollTo({ left: i * shots.clientWidth, behavior: 'smooth' }); });
+    });
+    shots.addEventListener('scroll', function () {
+      var now = Math.round(shots.scrollLeft / shots.clientWidth);
+      dots.forEach(function (dot, i) { dot.setAttribute('aria-current', String(i === now)); });
+    }, { passive: true });
+  });
+
+  // Barra de compra no celular: aparece depois do topo e some quando o botão do TF-01 está na tela ou há outros produtos à vista.
   var bar = document.querySelector('.bar');
   var visible = new Set();
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { visible[e.isIntersecting ? 'add' : 'delete'](e.target); });
     bar.classList.toggle('show', visible.size === 0 && window.scrollY > 300);
   });
-  $('.hero .actions, .featured-body > .btn, .final .btn').forEach(function (el) { observer.observe(el); });
+  $('.hero .actions, #tf-01 .featured-body > .btn, .final .btn, .products, .bed').forEach(function (el) { observer.observe(el); });
   addEventListener('scroll', function () {
     bar.classList.toggle('show', visible.size === 0 && window.scrollY > 300);
   }, { passive: true });

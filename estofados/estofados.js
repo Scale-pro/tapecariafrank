@@ -18,12 +18,12 @@
       var code = el.dataset.code;
       var msg = 'Olá! Vi ' + (el.dataset.what || 'o sofá') + ' ' + el.dataset.name + ' (código ' + code + ')' +
         (code === 'TF-01' ? ' na cor ' + color : '') +
-        ' neste link: ' + page + '#' + code.toLowerCase() + ' e quero fazer o pedido com o desconto de 10% do site.' + from;
+        ' neste link: ' + page + '#' + code.toLowerCase() + ' e quero fazer o pedido com o desconto de 10% e o frete grátis (até 40 km) do site.' + from;
       el.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
     });
     $('[data-chat]').forEach(function (el) {
       el.href = 'https://wa.me/' + PHONE + '?text=' +
-        encodeURIComponent('Olá! Vi a página de sofás (' + page + ') e quero saber mais sobre o desconto de 10% do site.' + from);
+        encodeURIComponent('Olá! Vi a página de sofás (' + page + ') e quero saber mais sobre o desconto de 10% e o frete grátis do site.' + from);
     });
   }
 
@@ -42,7 +42,7 @@
     press($('[data-area]'), button);
     text('eta-top', 'Você é da região de ' + area + '? Estamos a cerca de');
     text('eta-big', button.dataset.min + ' min');
-    text('eta-bottom', 'de você. Venha ver o sofá de perto.');
+    text('eta-bottom', 'de você. No seu bairro o frete é grátis pelo site.');
     text('pin-text', area + ': a cerca de ' + button.dataset.min + ' min de você');
     links();
   }
@@ -86,7 +86,7 @@
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { visible[e.isIntersecting ? 'add' : 'delete'](e.target); });
     bar.classList.toggle('show', visible.size === 0 && window.scrollY > 300);
-  }, { rootMargin: '-66px 0px 0px 0px' });
+  }, { rootMargin: '-104px 0px 0px 0px' });
   $('.hero .actions, #tf-01 .featured-body > .btn, .final .btn, .products, .bed').forEach(function (el) { observer.observe(el); });
   addEventListener('scroll', function () {
     bar.classList.toggle('show', visible.size === 0 && window.scrollY > 300);

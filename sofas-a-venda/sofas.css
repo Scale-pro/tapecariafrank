@@ -123,6 +123,8 @@ details p { color: var(--muted); }
 .phone { display: block; margin-top: 16px; color: var(--ink); font-weight: 500; }
 footer { text-align: center; font-size: 13px; color: var(--muted); padding: 24px 20px; }
 .bar { display: none; }
+.deal { margin: -10px 0 20px; color: var(--muted); font-size: 15px; }
+.deal b { color: var(--red); }
 .bar i { font-style: normal; }
 .btn:active, .chip:active, .color:active { transform: scale(.97); }
 .facts { list-style: none; padding: 0; margin-block: -28px 0; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 16px 36px rgba(29, 24, 21, .08); }

@@ -18,12 +18,12 @@
       var code = el.dataset.code;
       var msg = 'Olá! Vi ' + (el.dataset.what || 'o sofá') + ' ' + el.dataset.name + ' (código ' + code + ')' +
         (code === 'TF-01' ? ' na cor ' + color : '') +
-        ' neste link: ' + page + '#' + code.toLowerCase() + ' e quero fazer o pedido.' + from;
+        ' neste link: ' + page + '#' + code.toLowerCase() + ' e quero fazer o pedido com o desconto de 10% do site.' + from;
       el.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
     });
     $('[data-chat]').forEach(function (el) {
       el.href = 'https://wa.me/' + PHONE + '?text=' +
-        encodeURIComponent('Olá! Vi a página de sofás (' + page + ') e quero saber mais.' + from);
+        encodeURIComponent('Olá! Vi a página de sofás (' + page + ') e quero saber mais sobre o desconto de 10% do site.' + from);
     });
   }
 
